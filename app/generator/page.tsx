@@ -89,6 +89,7 @@ export default function GeneratorPage() {
 
   // Loading & Preview State
   const [loadingState, setLoadingState] = useState<'none' | 'previewing' | 'downloading'>('none');
+  const [requestError, setRequestError] = useState('');
   const [validationErrors, setValidationErrors] = useState<any[]>([]);
   const [previewData, setPreviewData] = useState<any>(null);
 
@@ -196,6 +197,8 @@ export default function GeneratorPage() {
 
   const handlePreview = async () => {
     if (files.length === 0) return;
+    setRequestError('');
+    setMatrixPage(0);
     setLoadingState('previewing');
     setValidationErrors([]);
     setPreviewData(null);
@@ -231,12 +234,13 @@ export default function GeneratorPage() {
           errorsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 100);
       } else {
+        if (!data.mixSeed) throw new Error('Máy chủ chưa hỗ trợ xuất theo lượt xem trước. Vui lòng cập nhật máy chủ.');
         setPreviewData(data);
         setStep(3);
         scrollToFormTop();
       }
     } catch (error: any) {
-      alert(error.message);
+      setRequestError(error.message);
     } finally {
       setLoadingState('none');
     }
@@ -244,6 +248,8 @@ export default function GeneratorPage() {
 
   const handleDownloadZip = async () => {
     if (files.length === 0) return;
+    if (!previewData?.mixSeed) return;
+    setRequestError('');
     setLoadingState('downloading');
 
     const formData = new FormData();
@@ -257,6 +263,7 @@ export default function GeneratorPage() {
     formData.append('p3StartQuestion', p3StartQuestion.toString());
     formData.append('p4StartQuestion', p4StartQuestion.toString());
     formData.append('selectedParts', JSON.stringify(selectedParts));
+    formData.append('mixSeed', previewData.mixSeed);
     formData.append('useHeader', useHeader.toString());
     formData.append('useFooter', useFooter.toString());
     formData.append('department', department);
@@ -296,7 +303,7 @@ export default function GeneratorPage() {
       a.remove();
       window.URL.revokeObjectURL(downloadUrl);
     } catch (error: any) {
-      alert(error.message);
+      setRequestError(error.message);
     } finally {
       setLoadingState('none');
     }
@@ -395,7 +402,7 @@ export default function GeneratorPage() {
         <div className="mb-8 grid grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
           <button
             aria-current={step === 1 ? 'step' : undefined}
-            onClick={() => { setStep(1); scrollToFormTop(); }}
+            onClick={() => { setPreviewData(null); setRequestError(''); setStep(1); scrollToFormTop(); }}
             className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               step === 1
                 ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
@@ -410,7 +417,7 @@ export default function GeneratorPage() {
           <button
             aria-current={step === 2 ? 'step' : undefined}
             disabled={files.length === 0}
-            onClick={() => { if (files.length > 0) { setStep(2); scrollToFormTop(); } }}
+            onClick={() => { if (files.length > 0) { setPreviewData(null); setRequestError(''); setStep(2); scrollToFormTop(); } }}
             className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               step === 2
                 ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
@@ -1133,7 +1140,7 @@ export default function GeneratorPage() {
                         <div className="px-4 py-2.5 bg-rose-50/60 dark:bg-rose-950/50 border-b border-rose-100 dark:border-rose-900/40 flex items-start gap-2 justify-between">
                           <div className="flex items-start gap-2 truncate">
                             <span className="bg-rose-100 dark:bg-rose-900 text-rose-800 dark:text-rose-200 text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md shrink-0">
-                              {err.file}
+                              {files[Number(/^Đề gốc số (\d+)$/.exec(err.file)?.[1]) - 1]?.name || err.file}
                             </span>
                             <p className="text-xs font-bold text-slate-800 dark:text-slate-200 line-clamp-2">
                               {err.location}
@@ -1167,11 +1174,12 @@ export default function GeneratorPage() {
                 </div>
               )}
 
+              {requestError && <p role="alert" className="text-red-700 dark:text-red-300">{requestError}</p>}
               {/* ACTION BUTTONS STEP 2 */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => { setStep(1); scrollToFormTop(); }}
+                  onClick={() => { setPreviewData(null); setRequestError(''); setStep(1); scrollToFormTop(); }}
                   className="flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition-all"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -1198,7 +1206,7 @@ export default function GeneratorPage() {
               <div className="bg-emerald-50 dark:bg-emerald-950/40 p-4 sm:p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 leading-relaxed font-medium">
-                  <strong>Kiểm định thành công 100%!</strong> Tất cả câu hỏi đều có đáp án chuẩn mực, không phát hiện lỗi định dạng. Bạn có thể đối chiếu ma trận và tùy chỉnh tên file bên dưới.
+                  <strong>Đã tạo {numExams} mã đề.</strong> Gói ZIP gồm {numExams} tệp Word và một bảng Excel theo ma trận bên dưới.
                 </div>
               </div>
 
@@ -1246,11 +1254,11 @@ export default function GeneratorPage() {
                   <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm text-center">
                     <thead className="bg-slate-50 dark:bg-slate-800/60">
                       <tr>
-                        <th className="px-4 py-3.5 font-bold text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800 uppercase tracking-wider text-[11px]">
+                        <th scope="col" className="px-4 py-3.5 font-bold text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800 uppercase tracking-wider text-[11px]">
                           Câu
                         </th>
                         {previewData.matrix.map((_: any, i: number) => (
-                          <th key={i} className="px-4 py-3.5 font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
+                          <th scope="col" key={i} className="px-4 py-3.5 font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
                             Mã {startCode + i}
                           </th>
                         ))}
@@ -1261,9 +1269,9 @@ export default function GeneratorPage() {
                         const qIdx = matrixPage * rowsPerPage + relativeIdx;
                         return (
                           <tr key={qIdx} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="px-4 py-2.5 font-semibold text-slate-600 dark:text-slate-400 border-r border-slate-200 dark:border-slate-800">
+                            <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600 dark:text-slate-400 border-r border-slate-200 dark:border-slate-800">
                               {previewData.matrixLabels?.[qIdx] || `Câu ${startQuestion + qIdx}`}
-                            </td>
+                            </th>
                             {previewData.matrix.map((examObj: any, eIdx: number) => {
                               const ansVal = examObj[qIdx];
                               const isEssay = ansVal === 'TL';
@@ -1427,11 +1435,12 @@ export default function GeneratorPage() {
 
               {exportNameOptions}
 
+              {requestError && <p role="alert" className="text-red-700 dark:text-red-300">{requestError}</p>}
               {/* STEP 3 ACTIONS */}
               <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
-                  onClick={() => { setStep(2); scrollToFormTop(); }}
+                  onClick={() => { setPreviewData(null); setRequestError(''); setStep(2); scrollToFormTop(); }}
                   className="flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition-all"
                 >
                   <ArrowLeft className="w-4 h-4" />

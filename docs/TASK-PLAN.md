@@ -60,3 +60,18 @@ Giữ phần đọc Word, trộn đề, trình bày bản in và chấm bài th�
 **U2 đã nghiệm thu.** Ở chiều rộng 360, 700 và 1440 px, nút “Trộn đề từ Word” nằm trong màn hình đầu tiên và mở công cụ bằng một lần kích hoạt. Đã kiểm tra đường dẫn Hướng dẫn từ header bằng bàn phím, tải hai tệp Word ở mục Soạn đề và Lỗi thường gặp, rồi đối chiếu nội dung nhị phân với bộ mẫu U0. Bản build production và kiểm tra TypeScript hoàn tất.
 
 **U3 đã nghiệm thu.** Trong Edge, dùng Tab đến “Chọn tệp Word”, nhấn Enter mở hộp chọn tệp và nạp đề mẫu U0. Chọn 2 mã từ 201, chỉ giữ phần I và II, đặt phần II bắt đầu ở câu 11, bật chân trang và đặt tên ZIP. Sau khi đi từ cấu hình về nhập tệp rồi trở lại, tệp, mã bắt đầu, số mã, phần đã chọn, số câu và tùy chọn in vẫn được giữ. Ma trận có dòng P.II - C11. Gói kiem-tra.zip chứa De_201.docx theo tiền tố đã nhập. Đã kiểm tra đường quay lại từ kết quả và cập nhật [ảnh bước nhập tệp](../public/demo/generator.png).
+
+## U4 · Đối chiếu ma trận, Word và Excel
+
+Đã chạy lại đề mẫu U0 trong Edge ở chiều rộng 360 px với bốn mã 101–104, phần I bắt đầu ở câu 1, phần II ở câu 11. Mỗi lượt xem trước mới sinh một giá trị khởi tạo cho phép hoán vị. Tải ZIP hoặc tải lại dùng giá trị của chính lượt đó. Khi quay lại chọn tệp hoặc cấu hình, cần kiểm định lại trước khi xuất.
+
+| Mã đề | P.I - C1 (màn hình / Word / Excel) | P.II - C11 (màn hình / Word / Excel) |
+| --- | --- | --- |
+| 101 | A / A / A | SĐSĐ / SĐSĐ / SĐSĐ |
+| 102 | D / D / D | SĐĐS / SĐĐS / SĐĐS |
+| 103 | B / B / B | SSĐĐ / SSĐĐ / SSĐĐ |
+| 104 | A / A / A | ĐSSĐ / ĐSSĐ / ĐSSĐ |
+
+Đã đọc mã đề, số câu và thứ tự lựa chọn trong từng DOCX. Với câu trắc nghiệm, tìm nhãn đứng trước số 5. Với câu đúng/sai, đọc từng ý theo thứ tự in và đánh dấu đúng cho “Hai” và “Bốn”. Đối chiếu độc lập các kết quả này với hai dòng trong Excel và bảng trên màn hình. Cả 8 ô khớp ở hai lần tải từ cùng bản xem trước. Bảng cuộn ngang ở 360 px. Với tệp thiếu đáp án, giao diện chỉ đúng tên tệp, vị trí câu và cách sửa; sau khi thay bằng đề mẫu hợp lệ, tạo và tải được bộ đề.
+
+Cập nhật backend trước web khi phát hành hai nhánh roadmap. Backend mới vẫn hỗ trợ yêu cầu xuất trực tiếp của phiên bản cũ. Đã build cả hai dự án và chạy 13 kiểm thử backend.
