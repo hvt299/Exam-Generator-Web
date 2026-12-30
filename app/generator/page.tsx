@@ -27,7 +27,6 @@ import {
   Check,
   RotateCcw,
   HelpCircle,
-  Tag,
   Type,
   CheckSquare,
   ListOrdered
@@ -154,7 +153,7 @@ export default function GeneratorPage() {
   const handleFilesProcess = (selectedFiles: FileList | File[]) => {
     const validFiles: File[] = [];
     Array.from(selectedFiles).forEach(f => {
-      if (f.name.endsWith('.docx')) {
+      if (f.name.toLowerCase().endsWith('.docx')) {
         validFiles.push(f);
       } else {
         alert(`File ${f.name} bị từ chối vì không phải định dạng .docx`);
@@ -170,6 +169,7 @@ export default function GeneratorPage() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       handleFilesProcess(e.target.files);
+      e.target.value = '';
     }
   };
 
@@ -302,6 +302,53 @@ export default function GeneratorPage() {
     }
   };
 
+  const exportNameOptions = (
+    <details className="exam-options">
+      <summary>Tên tệp xuất Word, Excel và ZIP</summary>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="space-y-1">
+          <label htmlFor="zipFileName" className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            Tên gói nén ZIP (.zip)
+          </label>
+          <input id="zipFileName"
+            type="text"
+            value={zipFileName}
+            onChange={(e) => setZipFileName(e.target.value)}
+            placeholder="Bo_De_Thi.zip"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="examFilePrefix" className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            Tiền tố file đề Word (.docx)
+          </label>
+          <input id="examFilePrefix"
+            type="text"
+            value={examFilePrefix}
+            onChange={(e) => setExamFilePrefix(e.target.value)}
+            placeholder="Ma_de_"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+          />
+          <span className="text-[10px] text-slate-400 block">&rarr; {examFilePrefix}{startCode}.docx</span>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="excelFileName" className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            Tên file Excel ma trận (.xlsx)
+          </label>
+          <input id="excelFileName"
+            type="text"
+            value={excelFileName}
+            onChange={(e) => setExcelFileName(e.target.value)}
+            placeholder="Dap_an_excel.xlsx"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+          />
+        </div>
+      </div>
+    </details>
+  );
+
   return (
     <div className="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       {/* OVERLAY LOADER */}
@@ -331,7 +378,7 @@ export default function GeneratorPage() {
               <span className="text-slate-800 dark:text-slate-200 font-bold">Không gian trộn đề</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Trộn Đề Thi Trắc Nghiệm Chuẩn 2025
+              Trộn đề từ Word
             </h1>
           </div>
 
@@ -347,6 +394,7 @@ export default function GeneratorPage() {
         {/* STEP PROGRESS INDICATOR */}
         <div className="mb-8 grid grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
           <button
+            aria-current={step === 1 ? 'step' : undefined}
             onClick={() => { setStep(1); scrollToFormTop(); }}
             className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               step === 1
@@ -360,6 +408,7 @@ export default function GeneratorPage() {
           </button>
 
           <button
+            aria-current={step === 2 ? 'step' : undefined}
             disabled={files.length === 0}
             onClick={() => { if (files.length > 0) { setStep(2); scrollToFormTop(); } }}
             className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
@@ -371,11 +420,12 @@ export default function GeneratorPage() {
             }`}
           >
             <SlidersHorizontal className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">2. Cấu hình &amp; Đồng bộ</span>
+            <span className="hidden sm:inline">2. Cấu hình mã đề</span>
             <span className="sm:hidden">2. Cấu hình</span>
           </button>
 
           <button
+            aria-current={step === 3 ? 'step' : undefined}
             disabled={!previewData}
             onClick={() => { if (previewData) { setStep(3); scrollToFormTop(); } }}
             className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
@@ -401,24 +451,18 @@ export default function GeneratorPage() {
               <div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                   <UploadCloud className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  <span>Bước 1: Nạp file đề thi Word (.docx)</span>
+                  <span>Bước 1. Chọn tệp đề gốc</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                  Tải lên một hoặc nhiều file đề thi gốc để thuật toán bóc tách công thức toán học và hình ảnh.
+                  Chọn một hoặc nhiều tệp .docx. Kiểm tra tên tệp bên dưới trước khi sang bước cấu hình.
                 </p>
               </div>
 
               {/* DROPZONE */}
               <div
-                onClick={() => {
-                  if (fileInputRef.current) {
-                    fileInputRef.current.value = '';
-                    fileInputRef.current.click();
-                  }
-                }}
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
-                className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-3xl cursor-pointer transition-all duration-200 ${
+                className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-lg transition-all duration-200 ${
                   files.length > 0
                     ? 'border-blue-400 dark:border-blue-600 bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/60 dark:hover:bg-blue-950/30'
                     : 'border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -430,10 +474,10 @@ export default function GeneratorPage() {
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
                     <span className="font-extrabold text-slate-900 dark:text-white text-lg mb-1">
-                      Đã chọn {files.length} Đề gốc
+                      Đã chọn {files.length} tệp đề gốc
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                      Bạn có thể nạp thêm file hoặc nhấn Tiếp tục sang Cấu hình
+                      Kiểm tra danh sách hoặc chọn thêm tệp.
                     </span>
 
                     <div className="w-full max-h-56 overflow-y-auto space-y-2 mb-4 px-1 custom-scrollbar">
@@ -456,7 +500,7 @@ export default function GeneratorPage() {
                               e.stopPropagation();
                               removeFile(i);
                             }}
-                            aria-label="Xóa file này"
+                            aria-label={`Xóa ${f.name}`}
                             className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 p-1.5 rounded-lg transition-colors"
                           >
                             <X className="w-4 h-4" />
@@ -465,9 +509,7 @@ export default function GeneratorPage() {
                       ))}
                     </div>
 
-                    <span className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
-                      + Nhấn vào đây để tải thêm file khác
-                    </span>
+
                   </div>
                 ) : (
                   <div className="flex flex-col items-center text-center">
@@ -475,13 +517,20 @@ export default function GeneratorPage() {
                       <UploadCloud className="h-10 w-10" />
                     </div>
                     <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">
-                      Kéo thả file Word vào đây hoặc nhấn để duyệt file
+                      Kéo thả đề Word vào đây
                     </h4>
                     <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
                       Chỉ chấp nhận định dạng .docx • Hỗ trợ chọn cùng lúc nhiều đề gốc
                     </p>
                   </div>
                 )}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="mt-3 rounded-md bg-action px-4 py-2 font-semibold text-action-foreground hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  {files.length ? 'Chọn thêm tệp Word' : 'Chọn tệp Word'}
+                </button>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -574,57 +623,11 @@ export default function GeneratorPage() {
               <div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                   <SlidersHorizontal className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  <span>Bước 2: Cấu hình Đề thi &amp; Tùy chọn Đồng bộ</span>
+                  <span>Bước 2. Cấu hình mã đề</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                  Thiết lập số lượng mã đề con và tùy chỉnh đồng nhất định dạng ký hiệu câu, đáp án.
+                <p className="break-all text-sm text-slate-600 dark:text-slate-400">
+                  Tệp đã chọn: {files.map(file => file.name).join(', ')}
                 </p>
-              </div>
-
-              {/* CẤU TRÚC ĐỀ THI (CHỌN CÁC PHẦN) */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <CheckSquare className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                    <span>Cấu trúc Đề thi (Chọn các phần có trong đề)</span>
-                  </h4>
-                  <span className="text-xs text-slate-500">Tick chọn những phần xuất hiện trong file đề gốc</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[
-                    { id: 1, name: 'Phần I', label: 'Trắc nghiệm 4 lựa chọn', desc: '4 phương án A, B, C, D' },
-                    { id: 2, name: 'Phần II', label: 'Trắc nghiệm Đúng / Sai', desc: '4 ý con a), b), c), d)' },
-                    { id: 3, name: 'Phần III', label: 'Trả lời ngắn (Điền số)', desc: 'Đáp án số tối đa 4 ký tự' },
-                    { id: 4, name: 'Phần IV', label: 'Tự luận', desc: 'Barem điểm chi tiết' },
-                  ].map(p => {
-                    const isChecked = selectedParts.includes(p.id);
-                    return (
-                      <div
-                        key={p.id}
-                        onClick={() => togglePart(p.id)}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                          isChecked
-                            ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className={`text-xs font-extrabold uppercase tracking-wider ${isChecked ? 'text-blue-700 dark:text-blue-300' : 'text-slate-400'}`}>
-                            {p.name}
-                          </span>
-                          <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
-                            isChecked ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
-                          }`}>
-                            {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
-                          </div>
-                        </div>
-                        <div className="font-bold text-xs leading-snug">{p.label}</div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">{p.desc}</div>
-                      </div>
-                    );
-                  })}
-                </div>
               </div>
 
               {/* THÔNG SỐ HOÁN VỊ */}
@@ -636,10 +639,10 @@ export default function GeneratorPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                      Số lượng đề mã
+                    <label htmlFor="numExams" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                      Số mã đề
                     </label>
-                    <input
+                    <input id="numExams"
                       type="number"
                       min="1"
                       max="24"
@@ -666,367 +669,431 @@ export default function GeneratorPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <label htmlFor="startCode" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                       Mã bắt đầu
                     </label>
-                    <input
+                    <input id="startCode"
                       type="number"
                       min="1"
                       value={startCode}
                       onChange={(e) => setStartCode(parseInt(e.target.value) || 101)}
                       className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white font-semibold text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                     />
-                    <span className="text-[11px] text-slate-400 block pt-1">Ví dụ: 101, 201, 301...</span>
+                    <span className="text-[11px] text-slate-400 block pt-1">Dải mã đề: {startCode}–{startCode + numExams - 1}</span>
                   </div>
                 </div>
               </div>
 
-              {/* QUY TẮC ĐÁNH SỐ CÂU HỎI */}
+              {/* CẤU TRÚC ĐỀ THI (CHỌN CÁC PHẦN) */}
               <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <ListOrdered className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                    <span>Quy tắc Đánh số Câu hỏi trong Đề thi</span>
+                    <CheckSquare className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <span>Cấu trúc đề thi (Chọn các phần có trong đề)</span>
                   </h4>
-                  <span className="text-xs text-slate-500">Chọn đánh số nối tiếp liên tục hoặc độc lập từng phần</span>
+                  <span className="text-xs text-slate-500">Chỉ chọn các phần có trong đề gốc. Các ô đánh số riêng sẽ hiện theo lựa chọn này.</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div
-                    onClick={() => setNumberingMode('continuous')}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                      numberingMode === 'continuous'
-                        ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      <input
-                        type="radio"
-                        name="numberingMode"
-                        checked={numberingMode === 'continuous'}
-                        onChange={() => setNumberingMode('continuous')}
-                        className="text-blue-600 focus:ring-blue-500 h-4 w-4"
-                      />
-                      <span className="font-bold text-xs sm:text-sm">Đánh số nối tiếp toàn bài</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 leading-relaxed">
-                      Các phần đánh số liên tục từ câu đầu đến câu cuối (ví dụ: Phần I từ 1-12, Phần II nối tiếp từ 13-16...).
-                    </p>
-                  </div>
-
-                  <div
-                    onClick={() => setNumberingMode('per_part')}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                      numberingMode === 'per_part'
-                        ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      <input
-                        type="radio"
-                        name="numberingMode"
-                        checked={numberingMode === 'per_part'}
-                        onChange={() => setNumberingMode('per_part')}
-                        className="text-blue-600 focus:ring-blue-500 h-4 w-4"
-                      />
-                      <span className="font-bold text-xs sm:text-sm">Đánh số riêng lẻ cho từng phần</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 leading-relaxed">
-                      Mỗi phần bắt đầu đánh số lại độc lập (ví dụ: Phần I từ Câu 1, Phần II từ Câu 1, Phần III từ Câu 1...).
-                    </p>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {[
+                    { id: 1, name: 'Phần I', label: 'Trắc nghiệm 4 lựa chọn', desc: '4 phương án A, B, C, D' },
+                    { id: 2, name: 'Phần II', label: 'Trắc nghiệm Đúng / Sai', desc: '4 ý con a), b), c), d)' },
+                    { id: 3, name: 'Phần III', label: 'Trả lời ngắn (Điền số)', desc: 'Đáp án số tối đa 4 ký tự' },
+                    { id: 4, name: 'Phần IV', label: 'Tự luận', desc: 'Barem điểm chi tiết' },
+                  ].map(p => {
+                    const isChecked = selectedParts.includes(p.id);
+                    return (
+                      <button
+                        type="button"
+                        aria-pressed={isChecked}
+                        key={p.id}
+                        onClick={() => togglePart(p.id)}
+                        className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
+                          isChecked
+                            ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 hover:border-slate-300'
+                        }`}
+                      >
+                        <span className="flex items-center justify-between mb-1.5">
+                          <span className={`text-xs font-extrabold uppercase tracking-wider ${isChecked ? 'text-blue-700 dark:text-blue-300' : 'text-slate-400'}`}>
+                            {p.name}
+                          </span>
+                          <span className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
+                            isChecked ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
+                          }`}>
+                            {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                          </span>
+                        </span>
+                        <span className="font-bold text-xs leading-snug">{p.label}</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">{p.desc}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-
-                {/* CHI TIẾT SỐ BẮT ĐẦU */}
-                {numberingMode === 'continuous' ? (
-                  <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                        Toàn bài bắt đầu từ câu số:
-                      </label>
-                      <span className="text-[11px] text-slate-400">Mặc định: Câu 1</span>
-                    </div>
-                    <input
-                      type="number"
-                      min="1"
-                      value={startQuestion}
-                      onChange={(e) => setStartQuestion(parseInt(e.target.value) || 1)}
-                      className="w-full sm:w-32 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                ) : (
-                  <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
-                    <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Số câu bắt đầu cho từng phần đã chọn:
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {selectedParts.includes(1) && (
-                        <div className="space-y-1">
-                          <label className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase">Phần I bắt đầu từ:</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={p1StartQuestion}
-                            onChange={(e) => setP1StartQuestion(parseInt(e.target.value) || 1)}
-                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
-                          />
-                        </div>
-                      )}
-                      {selectedParts.includes(2) && (
-                        <div className="space-y-1">
-                          <label className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Phần II bắt đầu từ:</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={p2StartQuestion}
-                            onChange={(e) => setP2StartQuestion(parseInt(e.target.value) || 1)}
-                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
-                          />
-                        </div>
-                      )}
-                      {selectedParts.includes(3) && (
-                        <div className="space-y-1">
-                          <label className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase">Phần III bắt đầu từ:</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={p3StartQuestion}
-                            onChange={(e) => setP3StartQuestion(parseInt(e.target.value) || 1)}
-                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
-                          />
-                        </div>
-                      )}
-                      {selectedParts.includes(4) && (
-                        <div className="space-y-1">
-                          <label className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">Phần IV bắt đầu từ:</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={p4StartQuestion}
-                            onChange={(e) => setP4StartQuestion(parseInt(e.target.value) || 1)}
-                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
               </div>
 
-              {/* TÙY CHỌN ĐỒNG BỘ ĐỊNH DẠNG CÂU & ĐÁP ÁN */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-5">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Type className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                    <span>Tùy chọn Đồng bộ Định dạng Ký hiệu</span>
-                  </h4>
-                  <button
-                    type="button"
-                    onClick={() => setShowAdvancedPrefix(!showAdvancedPrefix)}
-                    className="text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline"
-                  >
-                    {showAdvancedPrefix ? 'Đồng bộ chung tất cả' : 'Tùy chỉnh riêng từng phần'}
-                  </button>
+              <details className="exam-options">
+                <summary>Đánh số câu hỏi</summary>
+                {/* QUY TẮC ĐÁNH SỐ CÂU HỎI */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <ListOrdered className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                      <span>Quy tắc Đánh số Câu hỏi trong Đề thi</span>
+                    </h4>
+                    <span className="text-xs text-slate-500">Chọn đánh số nối tiếp liên tục hoặc độc lập từng phần</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div
+                      onClick={() => setNumberingMode('continuous')}
+                      className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                        numberingMode === 'continuous'
+                          ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <input
+                          type="radio"
+                          name="numberingMode"
+                          aria-label="Đánh số nối tiếp toàn bài"
+                          checked={numberingMode === 'continuous'}
+                          onChange={() => setNumberingMode('continuous')}
+                          className="text-blue-600 focus:ring-blue-500 h-4 w-4"
+                        />
+                        <span className="font-bold text-xs sm:text-sm">Đánh số nối tiếp toàn bài</span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 leading-relaxed">
+                        Các phần đánh số liên tục từ câu đầu đến câu cuối (ví dụ: Phần I từ 1-12, Phần II nối tiếp từ 13-16...).
+                      </p>
+                    </div>
+
+                    <div
+                      onClick={() => setNumberingMode('per_part')}
+                      className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                        numberingMode === 'per_part'
+                          ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-950 dark:text-blue-100 shadow-xs'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <input
+                          type="radio"
+                          name="numberingMode"
+                          aria-label="Đánh số riêng lẻ cho từng phần"
+                          checked={numberingMode === 'per_part'}
+                          onChange={() => setNumberingMode('per_part')}
+                          className="text-blue-600 focus:ring-blue-500 h-4 w-4"
+                        />
+                        <span className="font-bold text-xs sm:text-sm">Đánh số riêng lẻ cho từng phần</span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 leading-relaxed">
+                        Mỗi phần bắt đầu đánh số lại độc lập (ví dụ: Phần I từ Câu 1, Phần II từ Câu 1, Phần III từ Câu 1...).
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* CHI TIẾT SỐ BẮT ĐẦU */}
+                  {numberingMode === 'continuous' ? (
+                    <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                      <div>
+                        <label htmlFor="startQuestion" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Toàn bài bắt đầu từ câu số:
+                        </label>
+                        <span className="text-[11px] text-slate-400">Mặc định: Câu 1</span>
+                      </div>
+                      <input id="startQuestion"
+                        type="number"
+                        min="1"
+                        value={startQuestion}
+                        onChange={(e) => setStartQuestion(parseInt(e.target.value) || 1)}
+                        className="w-full sm:w-32 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  ) : (
+                    <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                      <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Số câu bắt đầu cho từng phần đã chọn:
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {selectedParts.includes(1) && (
+                          <div className="space-y-1">
+                            <label htmlFor="p1StartQuestion" className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase">Phần I bắt đầu từ:</label>
+                            <input id="p1StartQuestion"
+                              type="number"
+                              min="1"
+                              value={p1StartQuestion}
+                              onChange={(e) => setP1StartQuestion(parseInt(e.target.value) || 1)}
+                              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
+                            />
+                          </div>
+                        )}
+                        {selectedParts.includes(2) && (
+                          <div className="space-y-1">
+                            <label htmlFor="p2StartQuestion" className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Phần II bắt đầu từ:</label>
+                            <input id="p2StartQuestion"
+                              type="number"
+                              min="1"
+                              value={p2StartQuestion}
+                              onChange={(e) => setP2StartQuestion(parseInt(e.target.value) || 1)}
+                              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
+                            />
+                          </div>
+                        )}
+                        {selectedParts.includes(3) && (
+                          <div className="space-y-1">
+                            <label htmlFor="p3StartQuestion" className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase">Phần III bắt đầu từ:</label>
+                            <input id="p3StartQuestion"
+                              type="number"
+                              min="1"
+                              value={p3StartQuestion}
+                              onChange={(e) => setP3StartQuestion(parseInt(e.target.value) || 1)}
+                              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
+                            />
+                          </div>
+                        )}
+                        {selectedParts.includes(4) && (
+                          <div className="space-y-1">
+                            <label htmlFor="p4StartQuestion" className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">Phần IV bắt đầu từ:</label>
+                            <input id="p4StartQuestion"
+                              type="number"
+                              min="1"
+                              value={p4StartQuestion}
+                              onChange={(e) => setP4StartQuestion(parseInt(e.target.value) || 1)}
+                              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold outline-none"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Định dạng tiền tố câu */}
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Định dạng số câu trong đề thi con:
-                  </label>
-                  {!showAdvancedPrefix ? (
+              </details>
+
+              <details className="exam-options">
+                <summary>Định dạng câu hỏi và nhãn đáp án</summary>
+                {/* TÙY CHỌN ĐỒNG BỘ ĐỊNH DẠNG CÂU & ĐÁP ÁN */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Type className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                      <span>Tùy chọn Đồng bộ Định dạng Ký hiệu</span>
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => setShowAdvancedPrefix(!showAdvancedPrefix)}
+                      className="text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline"
+                    >
+                      {showAdvancedPrefix ? 'Đồng bộ chung tất cả' : 'Tùy chỉnh riêng từng phần'}
+                    </button>
+                  </div>
+
+                  {/* Định dạng tiền tố câu */}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                      Định dạng số câu trong đề thi con:
+                    </label>
+                    {!showAdvancedPrefix ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {[
+                          { id: 'dot', label: 'Dấu chấm (Câu 1.)', desc: 'Chuẩn quy định Bộ GD&ĐT 2025' },
+                          { id: 'colon', label: 'Dấu hai chấm (Câu 1:)', desc: 'Phổ biến nhiều trường THPT' },
+                          { id: 'keep', label: 'Giữ nguyên đề gốc', desc: 'Không thay đổi ký hiệu gốc' },
+                        ].map(opt => (
+                          <div
+                            key={opt.id}
+                            onClick={() => setQuestionPrefixFormat(opt.id as any)}
+                            className={`p-3 rounded-xl border cursor-pointer transition-all ${
+                              questionPrefixFormat === opt.id
+                                ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-900 dark:text-blue-200'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                            }`}
+                          >
+                            <div className="font-bold text-xs">{opt.label}</div>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{opt.desc}</div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                        {[
+                          { id: 1, title: 'Phần I', val: p1QuestionFormat, setter: setP1QuestionFormat },
+                          { id: 2, title: 'Phần II', val: p2QuestionFormat, setter: setP2QuestionFormat },
+                          { id: 3, title: 'Phần III', val: p3QuestionFormat, setter: setP3QuestionFormat },
+                          { id: 4, title: 'Phần IV', val: p4QuestionFormat, setter: setP4QuestionFormat },
+                        ].filter(p => selectedParts.includes(p.id)).map(p => (
+                          <div key={p.id} className="space-y-1">
+                            <label className="text-[11px] font-bold text-slate-500 uppercase">{p.title}</label>
+                            <select
+                              value={p.val}
+                              onChange={(e) => p.setter(e.target.value as any)}
+                              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold outline-none"
+                            >
+                              <option value="dot">Câu X.</option>
+                              <option value="colon">Câu X:</option>
+                              <option value="keep">Giữ gốc</option>
+                            </select>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Định dạng nhãn chữ cái đáp án */}
+                  <div className="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                      Định dạng chữ cái phương án đáp án (A. B. C. D. / a) b) c) d)):
+                    </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
-                        { id: 'dot', label: 'Dấu chấm (Câu 1.)', desc: 'Chuẩn quy định Bộ GD&ĐT 2025' },
-                        { id: 'colon', label: 'Dấu hai chấm (Câu 1:)', desc: 'Phổ biến nhiều trường THPT' },
-                        { id: 'keep', label: 'Giữ nguyên đề gốc', desc: 'Không thay đổi ký hiệu gốc' },
+                        { id: 'bold_all', label: 'In đậm toàn bộ', example: 'A. B. C. D. / a) b) c) d)', desc: 'Rõ nét, dễ đọc nhất' },
+                        { id: 'bold_char', label: 'Chỉ đậm chữ cái', example: 'A. B. C. D.', desc: 'Dấu chấm không đậm' },
+                        { id: 'regular', label: 'In thường không đậm', example: 'A. B. C. D.', desc: 'Chữ mảnh thanh lịch' },
                       ].map(opt => (
                         <div
                           key={opt.id}
-                          onClick={() => setQuestionPrefixFormat(opt.id as any)}
+                          onClick={() => setAnswerLabelFormat(opt.id as any)}
                           className={`p-3 rounded-xl border cursor-pointer transition-all ${
-                            questionPrefixFormat === opt.id
+                            answerLabelFormat === opt.id
                               ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-900 dark:text-blue-200'
                               : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
                           }`}
                         >
                           <div className="font-bold text-xs">{opt.label}</div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{opt.desc}</div>
+                          <div className="text-[11px] font-mono text-blue-600 dark:text-blue-400 my-0.5">{opt.example}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{opt.desc}</div>
                         </div>
                       ))}
                     </div>
-                  ) : (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                      {[
-                        { id: 1, title: 'Phần I', val: p1QuestionFormat, setter: setP1QuestionFormat },
-                        { id: 2, title: 'Phần II', val: p2QuestionFormat, setter: setP2QuestionFormat },
-                        { id: 3, title: 'Phần III', val: p3QuestionFormat, setter: setP3QuestionFormat },
-                        { id: 4, title: 'Phần IV', val: p4QuestionFormat, setter: setP4QuestionFormat },
-                      ].filter(p => selectedParts.includes(p.id)).map(p => (
-                        <div key={p.id} className="space-y-1">
-                          <label className="text-[11px] font-bold text-slate-500 uppercase">{p.title}</label>
-                          <select
-                            value={p.val}
-                            onChange={(e) => p.setter(e.target.value as any)}
-                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold outline-none"
-                          >
-                            <option value="dot">Câu X.</option>
-                            <option value="colon">Câu X:</option>
-                            <option value="keep">Giữ gốc</option>
-                          </select>
-                        </div>
-                      ))}
+                  </div>
+                </div>
+
+              </details>
+
+              <details className="exam-options">
+                <summary>Đầu trang và chân trang khi in</summary>
+                {/* TÙY CHỌN TIÊU ĐỀ HEADER & FOOTER (MẶC ĐỊNH LÀ TẮT) */}
+                <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden transition-all duration-200">
+                  <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                    <label className="flex items-center cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={useHeader}
+                        onChange={() => setUseHeader(!useHeader)}
+                      />
+                      <div className={`relative w-11 h-6 rounded-full transition-colors ${useHeader ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}`}>
+                        <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${useHeader ? 'translate-x-5' : ''}`} />
+                      </div>
+                      <span className="ml-3 text-sm font-bold text-slate-800 dark:text-slate-200">
+                        Bổ sung Header (Tiêu đề trường &amp; kỳ thi)
+                      </span>
+                    </label>
+
+                    <label className="flex items-center cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={useFooter}
+                        onChange={() => setUseFooter(!useFooter)}
+                      />
+                      <div className={`relative w-11 h-6 rounded-full transition-colors ${useFooter ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}`}>
+                        <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${useFooter ? 'translate-x-5' : ''}`} />
+                      </div>
+                      <span className="ml-3 text-sm font-bold text-slate-800 dark:text-slate-200">
+                        Bổ sung Footer (Dòng chữ HẾT)
+                      </span>
+                    </label>
+                  </div>
+
+                  {useHeader && (
+                    <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white dark:bg-slate-900/80 animate-in slide-in-from-top-2 duration-200">
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Sở / Phòng GD&amp;ĐT
+                        </label>
+                        <input
+                          type="text"
+                          value={department}
+                          onChange={(e) => setDepartment(e.target.value)}
+                          placeholder="SỞ GD&ĐT HÀ NỘI"
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Tên Trường / Đơn vị
+                        </label>
+                        <input
+                          type="text"
+                          value={school}
+                          onChange={(e) => setSchool(e.target.value)}
+                          placeholder="TRƯỜNG THPT CHUYÊN..."
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Kì Kiểm Tra
+                        </label>
+                        <input
+                          type="text"
+                          value={examName}
+                          onChange={(e) => setExamName(e.target.value)}
+                          placeholder="KIỂM TRA CUỐI KÌ I"
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Năm Học
+                        </label>
+                        <input
+                          type="text"
+                          value={schoolYear}
+                          onChange={(e) => setSchoolYear(e.target.value)}
+                          placeholder="NĂM HỌC 2025 - 2026"
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Môn Thi
+                        </label>
+                        <input
+                          type="text"
+                          value={subject}
+                          onChange={(e) => setSubject(e.target.value)}
+                          placeholder="Toán"
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                          Thời Gian Làm Bài
+                        </label>
+                        <input
+                          type="text"
+                          value={duration}
+                          onChange={(e) => setDuration(e.target.value)}
+                          placeholder="90 phút"
+                          className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                        />
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Định dạng nhãn chữ cái đáp án */}
-                <div className="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Định dạng chữ cái phương án đáp án (A. B. C. D. / a) b) c) d)):
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {[
-                      { id: 'bold_all', label: 'In đậm toàn bộ', example: 'A. B. C. D. / a) b) c) d)', desc: 'Rõ nét, dễ đọc nhất' },
-                      { id: 'bold_char', label: 'Chỉ đậm chữ cái', example: 'A. B. C. D.', desc: 'Dấu chấm không đậm' },
-                      { id: 'regular', label: 'In thường không đậm', example: 'A. B. C. D.', desc: 'Chữ mảnh thanh lịch' },
-                    ].map(opt => (
-                      <div
-                        key={opt.id}
-                        onClick={() => setAnswerLabelFormat(opt.id as any)}
-                        className={`p-3 rounded-xl border cursor-pointer transition-all ${
-                          answerLabelFormat === opt.id
-                            ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-500 text-blue-900 dark:text-blue-200'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="font-bold text-xs">{opt.label}</div>
-                        <div className="text-[11px] font-mono text-blue-600 dark:text-blue-400 my-0.5">{opt.example}</div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">{opt.desc}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              </details>
 
-              {/* TÙY CHỌN TIÊU ĐỀ HEADER & FOOTER (MẶC ĐỊNH LÀ TẮT) */}
-              <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden transition-all duration-200">
-                <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-                  <label className="flex items-center cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      className="sr-only"
-                      checked={useHeader}
-                      onChange={() => setUseHeader(!useHeader)}
-                    />
-                    <div className={`relative w-11 h-6 rounded-full transition-colors ${useHeader ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}`}>
-                      <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${useHeader ? 'translate-x-5' : ''}`} />
-                    </div>
-                    <span className="ml-3 text-sm font-bold text-slate-800 dark:text-slate-200">
-                      Bổ sung Header (Tiêu đề trường &amp; kỳ thi)
-                    </span>
-                  </label>
-
-                  <label className="flex items-center cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      className="sr-only"
-                      checked={useFooter}
-                      onChange={() => setUseFooter(!useFooter)}
-                    />
-                    <div className={`relative w-11 h-6 rounded-full transition-colors ${useFooter ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}`}>
-                      <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${useFooter ? 'translate-x-5' : ''}`} />
-                    </div>
-                    <span className="ml-3 text-sm font-bold text-slate-800 dark:text-slate-200">
-                      Bổ sung Footer (Dòng chữ HẾT)
-                    </span>
-                  </label>
-                </div>
-
-                {useHeader && (
-                  <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white dark:bg-slate-900/80 animate-in slide-in-from-top-2 duration-200">
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Sở / Phòng GD&amp;ĐT
-                      </label>
-                      <input
-                        type="text"
-                        value={department}
-                        onChange={(e) => setDepartment(e.target.value)}
-                        placeholder="SỞ GD&ĐT HÀ NỘI"
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Tên Trường / Đơn vị
-                      </label>
-                      <input
-                        type="text"
-                        value={school}
-                        onChange={(e) => setSchool(e.target.value)}
-                        placeholder="TRƯỜNG THPT CHUYÊN..."
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Kì Kiểm Tra
-                      </label>
-                      <input
-                        type="text"
-                        value={examName}
-                        onChange={(e) => setExamName(e.target.value)}
-                        placeholder="KIỂM TRA CUỐI KÌ I"
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Năm Học
-                      </label>
-                      <input
-                        type="text"
-                        value={schoolYear}
-                        onChange={(e) => setSchoolYear(e.target.value)}
-                        placeholder="NĂM HỌC 2025 - 2026"
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Môn Thi
-                      </label>
-                      <input
-                        type="text"
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
-                        placeholder="Toán"
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Thời Gian Làm Bài
-                      </label>
-                      <input
-                        type="text"
-                        value={duration}
-                        onChange={(e) => setDuration(e.target.value)}
-                        placeholder="90 phút"
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+              {exportNameOptions}
 
               {/* CARD BÁO LỖI NẾU CÓ */}
               {validationErrors.length > 0 && (
@@ -1358,55 +1425,7 @@ export default function GeneratorPage() {
                 </div>
               </div>
 
-              {/* TÙY CHỈNH TÊN FILE XUẤT BẢN (CHỐNG GHI ĐÈ KHI TRỘN NHIỀU MÔN) */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>Tùy chỉnh Tên File Xuất Bản (Chống trùng lặp &amp; ghi đè khi trộn nhiều môn)</span>
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      Tên gói nén ZIP (.zip)
-                    </label>
-                    <input
-                      type="text"
-                      value={zipFileName}
-                      onChange={(e) => setZipFileName(e.target.value)}
-                      placeholder="Bo_De_Thi.zip"
-                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      Tiền tố file đề Word (.docx)
-                    </label>
-                    <input
-                      type="text"
-                      value={examFilePrefix}
-                      onChange={(e) => setExamFilePrefix(e.target.value)}
-                      placeholder="Ma_de_"
-                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
-                    />
-                    <span className="text-[10px] text-slate-400 block">&rarr; {examFilePrefix}101.docx</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      Tên file Excel ma trận (.xlsx)
-                    </label>
-                    <input
-                      type="text"
-                      value={excelFileName}
-                      onChange={(e) => setExcelFileName(e.target.value)}
-                      placeholder="Dap_an_excel.xlsx"
-                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
-                    />
-                  </div>
-                </div>
-              </div>
+              {exportNameOptions}
 
               {/* STEP 3 ACTIONS */}
               <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">

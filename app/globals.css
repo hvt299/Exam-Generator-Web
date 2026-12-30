@@ -186,3 +186,19 @@ body {
 .animate-pulse-subtle {
   animation: pulseSubtle 3s ease-in-out infinite;
 }
+
+.exam-options {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.875rem 1rem;
+}
+
+.exam-options > summary {
+  color: var(--brand);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.exam-options[open] > summary {
+  margin-bottom: 1rem;
+}

@@ -58,3 +58,5 @@ Giữ phần đọc Word, trộn đề, trình bày bản in và chấm bài th�
 [Báo cáo U0, đề mẫu và kết quả đối chiếu](U0-AUDIT.md)
 
 **U2 đã nghiệm thu.** Ở chiều rộng 360, 700 và 1440 px, nút “Trộn đề từ Word” nằm trong màn hình đầu tiên và mở công cụ bằng một lần kích hoạt. Đã kiểm tra đường dẫn Hướng dẫn từ header bằng bàn phím, tải hai tệp Word ở mục Soạn đề và Lỗi thường gặp, rồi đối chiếu nội dung nhị phân với bộ mẫu U0. Bản build production và kiểm tra TypeScript hoàn tất.
+
+**U3 đã nghiệm thu.** Trong Edge, dùng Tab đến “Chọn tệp Word”, nhấn Enter mở hộp chọn tệp và nạp đề mẫu U0. Chọn 2 mã từ 201, chỉ giữ phần I và II, đặt phần II bắt đầu ở câu 11, bật chân trang và đặt tên ZIP. Sau khi đi từ cấu hình về nhập tệp rồi trở lại, tệp, mã bắt đầu, số mã, phần đã chọn, số câu và tùy chọn in vẫn được giữ. Ma trận có dòng P.II - C11. Gói kiem-tra.zip chứa De_201.docx theo tiền tố đã nhập. Đã kiểm tra đường quay lại từ kết quả và cập nhật [ảnh bước nhập tệp](../public/demo/generator.png).
