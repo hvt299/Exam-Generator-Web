@@ -75,3 +75,5 @@ Giữ phần đọc Word, trộn đề, trình bày bản in và chấm bài th�
 Đã đọc mã đề, số câu và thứ tự lựa chọn trong từng DOCX. Với câu trắc nghiệm, tìm nhãn đứng trước số 5. Với câu đúng/sai, đọc từng ý theo thứ tự in và đánh dấu đúng cho “Hai” và “Bốn”. Đối chiếu độc lập các kết quả này với hai dòng trong Excel và bảng trên màn hình. Cả 8 ô khớp ở hai lần tải từ cùng bản xem trước. Bảng cuộn ngang ở 360 px. Với tệp thiếu đáp án, giao diện chỉ đúng tên tệp, vị trí câu và cách sửa; sau khi thay bằng đề mẫu hợp lệ, tạo và tải được bộ đề.
 
 Cập nhật backend trước web khi phát hành hai nhánh roadmap. Backend mới vẫn hỗ trợ yêu cầu xuất trực tiếp của phiên bản cũ. Đã build cả hai dự án và chạy 13 kiểm thử backend.
+
+**U5 đã nghiệm thu kỹ thuật.** [Kết quả hai chế độ màu, bàn phím, ma trận và bản in A4](u5/README.md). Phần thử với giáo viên và máy in thực tế còn mở.

@@ -1,12 +1,12 @@
 # Quy chuẩn đề xuất cho giao diện ExamGen PRO
 
-Dùng cho trang chủ, công cụ giáo viên, hướng dẫn, màn hình học sinh và bản in. Đợt U1 sẽ kiểm chứng các lựa chọn nhận diện dưới đây trên giao diện thật.
+Dùng cho trang chủ, công cụ giáo viên, hướng dẫn, màn hình học sinh và bản in. Quy ước hiện hành được cập nhật ở U5. Kết quả U1 bên dưới ghi lại phiên bản trước.
 
 | Thành phần | Quy ước | Cách kiểm tra |
 | --- | --- | --- |
-| Tên web | Giữ **ExamGen PRO** để người dùng hiện tại nhận ra sản phẩm. Tiêu đề tab theo tác vụ, ví dụ “Trộn đề từ Word · ExamGen PRO”. Trên trang chủ dùng mô tả “Công cụ soạn đề và học liệu cho giáo viên”. | Đọc tiêu đề tab để phân biệt công cụ và hướng dẫn. |
-| Logo và favicon | Gợi hình tờ đề có góc gấp và hai dòng câu hỏi. Logo ngang gồm biểu tượng và chữ ExamGen PRO. Favicon chỉ lấy nét chính của tờ đề. Chuẩn bị SVG, ICO và bản đơn sắc để in. | Thử favicon ở 16 và 32 px, logo trên nền sáng, tối và bản photocopy. |
-| Màu | Đề xuất xanh mực #173B57 cho nhận diện, xanh #205C85 cho nút chính, nền giấy #F8FAFB và chữ #172431. Dùng biến màu theo vai trò trong globals.css. Trạng thái lỗi, đạt và cần xem lại có cả chữ hoặc biểu tượng. | Đo tương phản chữ thường tối thiểu 4,5:1 trên nền thực tế ở cả hai chế độ. |
+| Tên web | Giữ **ExamGen PRO** để người dùng hiện tại nhận ra sản phẩm. Tiêu đề tab theo tác vụ, ví dụ “Trộn đề từ Word · ExamGen PRO”. Trang chủ nêu tác vụ trộn đề từ Word. | Đọc tiêu đề tab để phân biệt công cụ và hướng dẫn. |
+| Logo và favicon | Biểu tượng chữ E liền nét, ba cạnh xiên gợi mép xấp giấy. Dùng một màu cho biểu tượng và chữ ExamGen PRO, giữ khoảng trống quanh hình. Logo và favicon sử dụng cùng đường nét SVG. | Kiểm tra độc lập ở 16 và 32 px, trên thanh điều hướng sáng và tối. |
+| Màu | Dùng xanh bảng cho nhận diện và nút chính, nền giấy ấm cho trang chủ. Các thang màu accent, ink, positive, notice và danger trong app/globals.css dùng chung cho cả ba trang. Dùng biến màu theo vai trò trong globals.css. Trạng thái lỗi, đạt và cần xem lại có cả chữ hoặc biểu tượng. | Đo tương phản chữ thường tối thiểu 4,5:1 trên nền thực tế ở cả hai chế độ. |
 | Chữ | Giữ Be Vietnam Pro đang được nạp kèm bộ ký tự tiếng Việt. Nội dung 16 px, nhãn và bảng 14–16 px, giãn dòng khoảng 1,5. Dùng chữ số cùng độ rộng cho mã đề và điểm. | Kiểm tra “Đề kiểm tra giữa kỳ”, “Nguyễn Thị Ánh”, mã 001 và điểm 8,25 ở kích thước thật. |
 | Bo góc và phân cấp | Đề xuất 4–6 px cho ô nhập và nút, 8 px cho hộp thoại. Bảng và tờ đề xem trước có thể để góc vuông. Dạng viên thuốc dành cho bộ lọc ngắn. Dùng khoảng trắng, đường kẻ mảnh và tiêu đề nhóm để phân chia biểu mẫu. | Trong bước cấu hình, đọc lướt được nhóm số mã đề, đánh số và thiết lập in. Mỗi bước có một hành động chính nổi bật. |
 | Hình ảnh và lời dẫn | Dùng ảnh bản xem trước đề, phiếu và ma trận thực tế đã ẩn danh. Ưu tiên nhãn “Chọn tệp Word”, “Xem ma trận đáp án”, “Tải bộ đề”. Bỏ huy hiệu quảng bá, nền chuyển sắc hoặc hiệu ứng lặp lại khi chúng chiếm chỗ hướng dẫn thao tác. | Mỗi dòng giới thiệu giúp giáo viên biết cần chuẩn bị gì, thao tác gì hoặc nhận được tệp gì. |

@@ -9,7 +9,7 @@ export function HeroBadge() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="group relative mb-7 inline-flex items-center gap-3 overflow-hidden rounded-2xl border border-blue-200/80 bg-white/80 px-3.5 py-2 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.015] hover:border-blue-300 hover:shadow-[0_12px_35px_rgba(37,99,235,0.16)] dark:border-blue-800/70 dark:bg-slate-900/80 dark:hover:border-blue-600/70 dark:hover:shadow-[0_12px_35px_rgba(37,99,235,0.18)]"
+      className="group relative mb-7 inline-flex items-center gap-3 overflow-hidden rounded-lg border border-accent-200/80 bg-white/80 px-3.5 py-2 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.015] hover:border-accent-300 hover:shadow-[0_12px_35px_rgba(37,99,235,0.16)] dark:border-accent-800/70 dark:bg-ink-900/80 dark:hover:border-accent-600/70 dark:hover:shadow-[0_12px_35px_rgba(37,99,235,0.18)]"
     >
       {/* Soft background ambient glow */}
       <motion.div
@@ -21,7 +21,7 @@ export function HeroBadge() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/0 via-blue-500/10 to-blue-500/0"
+        className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-r from-accent-500/0 via-accent-500/10 to-accent-500/0"
       />
 
       {/* Icon with expanding pulse halo */}
@@ -36,7 +36,7 @@ export function HeroBadge() {
             repeat: Infinity,
             ease: 'easeOut',
           }}
-          className="absolute inset-0 rounded-full bg-blue-500/30"
+          className="absolute inset-0 rounded-full bg-accent-500/30"
         />
 
         <motion.span
@@ -53,7 +53,7 @@ export function HeroBadge() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white dark:from-blue-400 dark:to-indigo-500 shadow-sm"
+          className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 text-white dark:from-accent-400 dark:to-accent-500 shadow-sm"
         >
           <Sparkles className="h-3.5 w-3.5" />
         </motion.span>
@@ -62,11 +62,11 @@ export function HeroBadge() {
       {/* Text Content in 2 rows */}
       <div className="relative flex flex-col items-start pr-1 text-left">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-black uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
+          <span className="text-[9px] font-black uppercase tracking-[0.18em] text-accent-600 dark:text-accent-400">
             BỘ GIÁO DỤC &amp; ĐÀO TẠO
           </span>
 
-          <span className="h-1 w-1 rounded-full bg-blue-400 dark:bg-blue-500" />
+          <span className="h-1 w-1 rounded-full bg-accent-400 dark:bg-accent-500" />
 
           <motion.span
             animate={{ opacity: [0.55, 1, 0.55] }}
@@ -74,7 +74,7 @@ export function HeroBadge() {
               duration: 1.8,
               repeat: Infinity,
             }}
-            className="text-[9px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400"
+            className="text-[9px] font-bold uppercase tracking-wider text-positive-600 dark:text-positive-400"
           >
             Chính thức
           </motion.span>
@@ -87,7 +87,7 @@ export function HeroBadge() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="text-xs font-black tracking-tight text-slate-800 dark:text-slate-100 sm:text-[13px]"
+          className="text-xs font-black tracking-tight text-ink-800 dark:text-ink-100 sm:text-[13px]"
         >
           Chuẩn hóa Cấu trúc Đề thi Tốt nghiệp THPT 2025
         </motion.span>
@@ -104,7 +104,7 @@ export function HeroBadge() {
           repeatDelay: 1.8,
           ease: 'easeInOut',
         }}
-        className="pointer-events-none absolute inset-y-0 w-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-blue-300/25"
+        className="pointer-events-none absolute inset-y-0 w-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-accent-300/25"
       />
 
       {/* Floating decorative dots */}
@@ -118,7 +118,7 @@ export function HeroBadge() {
           repeat: Infinity,
           delay: 0.3,
         }}
-        className="absolute right-2 top-1 h-1 w-1 rounded-full bg-blue-400"
+        className="absolute right-2 top-1 h-1 w-1 rounded-full bg-accent-400"
       />
 
       <motion.div
@@ -131,7 +131,7 @@ export function HeroBadge() {
           repeat: Infinity,
           delay: 0.8,
         }}
-        className="absolute bottom-1 right-8 h-1 w-1 rounded-full bg-indigo-400 dark:bg-indigo-300"
+        className="absolute bottom-1 right-8 h-1 w-1 rounded-full bg-accent-400 dark:bg-accent-300"
       />
     </motion.div>
   );

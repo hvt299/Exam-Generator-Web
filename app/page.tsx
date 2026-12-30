@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { 
   Sparkles, 
@@ -76,9 +77,10 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 md:py-20">
+      <section className="home-hero">
+        <div className="home-intro">
         <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-brand md:text-5xl">
-          Công cụ soạn đề và học liệu cho giáo viên
+          Một đề gốc, nhiều mã đề.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">
           Từ một đề gốc Word, tạo nhiều mã đề để in và tải bảng đáp án Excel cho từng mã.
@@ -91,16 +93,18 @@ export default function HomePage() {
             Xem cách chuẩn bị tệp Word
           </Link>
         </div>
+        </div>
+        <Image src="/ban-soan-de.jpg" alt="Phiếu trắc nghiệm, bút chấm bài và sổ tay trên bàn soạn đề" width={1050} height={700} sizes="(min-width: 900px) 48vw, 100vw" preload className="home-photo" />
       </section>
 
       {/* WORKFLOW 3 STEPS */}
-      <section className="py-16 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+      <section className="py-16 bg-white dark:bg-ink-900/40 border-y border-ink-200 dark:border-ink-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
               Quy trình làm việc tinh gọn
             </h2>
-            <h3 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h3 className="text-3xl font-extrabold text-ink-900 dark:text-white tracking-tight">
               Tạo đề thi chuẩn chỉ trong 3 bước
             </h3>
           </div>
@@ -109,22 +113,22 @@ export default function HomePage() {
             {steps.map((item, idx) => (
               <div 
                 key={idx} 
-                className="relative p-7 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 flex flex-col hover:-translate-y-1 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700/60 transition-all duration-300 group"
+                className="relative p-7 rounded-lg bg-ink-50 dark:bg-ink-800/50 border border-ink-200/80 dark:border-ink-800 flex flex-col hover:-translate-y-1 hover:shadow-md hover:border-accent-300 dark:hover:border-accent-700/60 transition-all duration-300 group"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-3xl font-black text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform">
+                  <span className="font-mono text-3xl font-black text-accent-600 dark:text-accent-400 group-hover:scale-105 transition-transform">
                     {item.step}
                   </span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 group-hover:rotate-6 transition-transform">
+                  <div className="p-2.5 rounded-xl bg-accent-100 dark:bg-accent-950/80 text-accent-700 dark:text-accent-300 group-hover:rotate-6 transition-transform">
                     {idx === 0 && <FileStack className="w-5 h-5" />}
                     {idx === 1 && <Cpu className="w-5 h-5" />}
                     {idx === 2 && <FileCheck2 className="w-5 h-5" />}
                   </div>
                 </div>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                <h4 className="text-lg font-bold text-ink-900 dark:text-white mb-2">
                   {item.title}
                 </h4>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -137,13 +141,13 @@ export default function HomePage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
               Công nghệ tiên tiến
             </h2>
-            <h3 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            <h3 className="text-3xl font-extrabold text-ink-900 dark:text-white tracking-tight mb-4">
               Đáp ứng mọi yêu cầu khắt khe của bài thi chuẩn hóa
             </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            <p className="text-ink-600 dark:text-ink-400 text-sm sm:text-base">
               Được thiết kế tỉ mỉ để phục vụ nhu cầu khảo thí, kiểm tra định kỳ của các trường THCS, THPT và Trung tâm Giáo dục.
             </p>
           </div>
@@ -154,21 +158,21 @@ export default function HomePage() {
               return (
                 <div
                   key={i}
-                  className="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:-translate-y-1 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700/60 transition-all duration-300 flex flex-col justify-between group"
+                  className="p-7 rounded-lg bg-white dark:bg-ink-900 border border-ink-200/80 dark:border-ink-800 shadow-xs hover:-translate-y-1 hover:shadow-md hover:border-accent-300 dark:hover:border-accent-700/60 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform">
+                      <div className="p-3 rounded-lg bg-accent-50 dark:bg-accent-950/60 text-accent-600 dark:text-accent-400 group-hover:scale-105 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300">
                         {feat.badge}
                       </span>
                     </div>
-                    <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    <h4 className="text-lg font-bold text-ink-900 dark:text-white mb-2">
                       {feat.title}
                     </h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed mb-4">
                       {feat.description}
                     </p>
                   </div>
@@ -180,31 +184,31 @@ export default function HomePage() {
       </section>
 
       {/* QUICK RULES & RED FLAGS SUMMARY SECTION */}
-      <section className="py-16 bg-slate-100/70 dark:bg-slate-900/70 border-t border-slate-200 dark:border-slate-800">
+      <section className="py-16 bg-ink-100/70 dark:bg-ink-900/70 border-t border-ink-200 dark:border-ink-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {/* Quy tắc nhanh */}
-            <div className="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700/60 transition-all">
+            <div className="p-7 rounded-lg bg-white dark:bg-ink-900 border border-ink-200/80 dark:border-ink-800 shadow-xs flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-700/60 transition-all">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">
+                  <div className="p-2 rounded-xl bg-positive-100 dark:bg-positive-950/80 text-positive-600 dark:text-positive-400">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Quy ước Đánh dấu Đáp án Đúng</h3>
+                  <h3 className="text-lg font-bold text-ink-900 dark:text-white">Quy ước Đánh dấu Đáp án Đúng</h3>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                <p className="text-sm text-ink-600 dark:text-ink-400 mb-4 leading-relaxed">
                   Hệ thống hỗ trợ tự động bóc tách đáp án đúng thông qua 2 cách linh hoạt trên file Word gốc:
                 </p>
                 <div className="space-y-3 mb-6">
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-sm">
-                    <strong className="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Cách 1: Bôi màu ký tự đáp án</strong>
-                    <span className="text-slate-600 dark:text-slate-400 text-xs">
+                  <div className="p-3.5 rounded-xl bg-ink-50 dark:bg-ink-800/60 border border-ink-200/70 dark:border-ink-700/70 text-sm">
+                    <strong className="text-ink-900 dark:text-ink-100 font-semibold block mb-1">Cách 1: Bôi màu ký tự đáp án</strong>
+                    <span className="text-ink-600 dark:text-ink-400 text-xs">
                       Hỗ trợ các tone màu: Đỏ (Red), Xanh lá cây (Green) hoặc Xanh dương (Blue).
                     </span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-sm">
-                    <strong className="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Cách 2: Gạch chân ký tự đáp án</strong>
-                    <span className="text-slate-600 dark:text-slate-400 text-xs">
+                  <div className="p-3.5 rounded-xl bg-ink-50 dark:bg-ink-800/60 border border-ink-200/70 dark:border-ink-700/70 text-sm">
+                    <strong className="text-ink-900 dark:text-ink-100 font-semibold block mb-1">Cách 2: Gạch chân ký tự đáp án</strong>
+                    <span className="text-ink-600 dark:text-ink-400 text-xs">
                       Bôi đen văn bản đáp án đúng và nhấn tổ hợp phím Ctrl + U (Underline).
                     </span>
                   </div>
@@ -212,7 +216,7 @@ export default function HomePage() {
               </div>
               <Link 
                 href="/docs?tab=rules"
-                className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+                className="inline-flex items-center gap-2 text-sm font-bold text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300"
               >
                 <span>Xem tài liệu cấu trúc chi tiết</span>
                 <ArrowRight className="w-4 h-4" />
@@ -220,35 +224,35 @@ export default function HomePage() {
             </div>
 
             {/* Cảnh báo Red Flags */}
-            <div className="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/50 shadow-xs flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-700/60 transition-all">
+            <div className="p-7 rounded-lg bg-white dark:bg-ink-900 border border-danger-200/80 dark:border-danger-900/50 shadow-xs flex flex-col justify-between hover:border-danger-300 dark:hover:border-danger-700/60 transition-all">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400">
+                  <div className="p-2 rounded-xl bg-danger-100 dark:bg-danger-950/80 text-danger-600 dark:text-danger-400">
                     <AlertTriangle className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Lưu ý Định dạng Tránh lỗi (Red Flags)</h3>
+                  <h3 className="text-lg font-bold text-ink-900 dark:text-white">Lưu ý Định dạng Tránh lỗi (Red Flags)</h3>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                <p className="text-sm text-ink-600 dark:text-ink-400 mb-4 leading-relaxed">
                   Trình phân tích XML yêu cầu tuân thủ quy cách chuẩn để dữ liệu không bị sai lệch:
                 </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-6">
+                <ul className="space-y-2 text-xs sm:text-sm text-ink-700 dark:text-ink-300 mb-6">
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-danger-500 mt-2 shrink-0"></span>
                     <span>Không đặt câu hỏi hoặc đáp án bên trong <strong>Bảng (Table)</strong> hoặc <strong>Textbox</strong>.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-danger-500 mt-2 shrink-0"></span>
                     <span>Hình ảnh phải định dạng chế độ <strong>In line with text</strong> (Cùng dòng với văn bản).</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-danger-500 mt-2 shrink-0"></span>
                     <span><strong>Không dùng phím Enter</strong> để ngắt dòng bên trong một phương án đáp án.</span>
                   </li>
                 </ul>
               </div>
               <Link 
                 href="/docs?tab=limitations"
-                className="inline-flex items-center gap-2 text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300"
+                className="inline-flex items-center gap-2 text-sm font-bold text-danger-600 dark:text-danger-400 hover:text-danger-700 dark:hover:text-danger-300"
               >
                 <span>Xem danh sách đầy đủ các Red Flags</span>
                 <ArrowRight className="w-4 h-4" />
@@ -261,24 +265,24 @@ export default function HomePage() {
       {/* CALL TO ACTION BOTTOM BANNER - MÀU NHẸ NHÀNG, DỊU MẮT */}
       <section className="py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-blue-50/80 via-indigo-50/50 to-slate-50 dark:from-slate-900 dark:via-blue-950/20 dark:to-slate-900 border border-blue-200/60 dark:border-slate-800 shadow-md text-center relative overflow-hidden">
+          <div className="p-8 sm:p-12 rounded-lg bg-gradient-to-br from-accent-50/80 via-accent-50/50 to-ink-50 dark:from-ink-900 dark:via-accent-950/20 dark:to-ink-900 border border-accent-200/60 dark:border-ink-800 shadow-md text-center relative overflow-hidden">
             <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-ink-900 dark:text-white tracking-tight">
                 Sẵn sàng tạo bộ đề thi trắc nghiệm chuẩn mực?
               </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-ink-600 dark:text-ink-300 text-sm sm:text-base leading-relaxed">
                 Tải lên đề gốc của bạn và kiểm tra kết quả trộn đề hoàn toàn miễn phí ngay trên trình duyệt.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/generator"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-md bg-action hover:bg-action-hover text-action-foreground font-extrabold text-base transition-all shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-md bg-action hover:bg-action-hover text-action-foreground font-extrabold text-base transition-all shadow-md shadow-accent-500/20 hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   Vào không gian Trộn đề
                 </Link>
                 <Link
                   href="/docs"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-base transition-all shadow-xs hover:-translate-y-0.5"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-white dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700 text-ink-700 dark:text-ink-200 border border-ink-200 dark:border-ink-700 font-bold text-base transition-all shadow-xs hover:-translate-y-0.5"
                 >
                   Đọc hướng dẫn chuẩn
                 </Link>
