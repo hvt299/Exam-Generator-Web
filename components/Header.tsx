@@ -1,9 +1,10 @@
 'use client';
 
+import { Brand } from './Brand';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { FileStack, BookOpen, Layers, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { FileStack, BookOpen, Layers, Menu, X, ArrowRight } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
@@ -20,21 +21,8 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group focus:outline-none">
-          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
-            <FileStack className="w-5 h-5" />
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">ExamGen</span>
-              <span className="text-xs px-2 py-0.5 font-bold uppercase rounded-md bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">
-                PRO
-              </span>
-            </div>
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
-              Hệ thống trộn đề chuẩn Bộ GD&ĐT
-            </span>
-          </div>
+        <Link href="/" className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4">
+          <Brand />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -64,7 +52,7 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/generator"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25 active:scale-[0.98] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-bold text-action-foreground bg-action hover:bg-action-hover active:scale-[0.98] transition-all"
           >
             <span>Trộn đề ngay</span>
             <ArrowRight className="w-4 h-4" />
@@ -110,7 +98,7 @@ export function Header() {
             <Link
               href="/generator"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-md shadow-blue-500/20"
+              className="flex items-center justify-center gap-2 w-full py-3 rounded-md text-sm font-bold text-action-foreground bg-action hover:bg-action-hover transition-all"
             >
               <span>Vào không gian Trộn đề</span>
               <ArrowRight className="w-4 h-4" />

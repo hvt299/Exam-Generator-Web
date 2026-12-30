@@ -86,7 +86,7 @@ export default function HomePage() {
           <HeroBadge />
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-6">
-            Hệ thống Trộn Đề Thi Thông Minh &amp; Tối Ưu Dàn Trang Tự Động
+            Công cụ soạn đề và học liệu cho giáo viên
           </h1>
 
           {/* Description */}
@@ -98,7 +98,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-14">
             <Link
               href="/generator"
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-action hover:bg-action-hover text-action-foreground font-bold text-base shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <FileStack className="w-5 h-5" />
               <span>Bắt đầu Trộn đề ngay</span>
@@ -315,7 +315,7 @@ export default function HomePage() {
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/generator"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base transition-all shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-md bg-action hover:bg-action-hover text-action-foreground font-extrabold text-base transition-all shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   Vào không gian Trộn đề
                 </Link>

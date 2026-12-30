@@ -555,10 +555,10 @@ export default function GeneratorPage() {
                   type="button"
                   onClick={goToStep2}
                   disabled={files.length === 0}
-                  className={`w-full sm:w-auto flex items-center justify-center gap-2 py-3.5 px-8 rounded-2xl font-bold text-sm sm:text-base text-white transition-all ${
+                  className={`w-full sm:w-auto flex items-center justify-center gap-2 py-3.5 px-8 rounded-md font-bold text-sm sm:text-base transition-all ${
                     files.length === 0
                       ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-600 cursor-not-allowed shadow-none'
-                      : 'bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25 hover:-translate-y-0.5 active:scale-[0.99]'
+                      : 'bg-action hover:bg-action-hover text-action-foreground hover:-translate-y-0.5 active:scale-[0.99]'
                   }`}
                 >
                   <span>Tiếp tục: Cấu hình thông số</span>
@@ -1115,7 +1115,7 @@ export default function GeneratorPage() {
                   type="button"
                   onClick={handlePreview}
                   disabled={files.length === 0}
-                  className="flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+                  className="flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-md font-bold text-sm sm:text-base bg-action hover:bg-action-hover text-action-foreground hover:-translate-y-0.5 active:scale-[0.99] transition-all"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Kiểm định &amp; Xem trước Ma trận</span>
@@ -1422,7 +1422,7 @@ export default function GeneratorPage() {
                 <button
                   type="button"
                   onClick={handleDownloadZip}
-                  className="flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-lg shadow-blue-500/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all text-sm sm:text-base"
+                  className="flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-md bg-action hover:bg-action-hover text-action-foreground font-extrabold hover:-translate-y-0.5 active:scale-[0.99] transition-all text-sm sm:text-base"
                 >
                   <Download className="w-5 h-5" />
                   <span>Tải Xuống Trọn Bộ Đề ({zipFileName || 'ZIP'})</span>

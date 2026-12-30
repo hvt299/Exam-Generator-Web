@@ -20,3 +20,9 @@ Dùng cho trang chủ, công cụ giáo viên, hướng dẫn, màn hình học 
 - Khi duyệt câu do AI sinh, hiển thị câu hỏi, đáp án và mức độ nhận thức cùng nhau. Dùng nhãn hành động “Lưu bản nháp” và “Duyệt câu hỏi” để giáo viên biết câu nào có thể dùng trong đề.
 
 Khi nghiệm thu, đi hết tác vụ bằng phím Tab và Enter, kiểm tra dấu hiệu focus, phóng to 200% và thử bảng trên điện thoại. Đối chiếu kết quả với [kế hoạch theo đợt](TASK-PLAN.md).
+
+## Kết quả U1
+
+Header và Footer dùng chung logo chữ ExamGen PRO với [biểu tượng tờ đề đơn sắc](../public/exam-sheet.svg). Favicon ICO dùng cùng nét vẽ trên nền giấy ở 16, 32 và 48 px. Tiêu đề tab lần lượt là “Trang chủ · ExamGen PRO”, “Trộn đề từ Word · ExamGen PRO” và “Hướng dẫn soạn đề Word · ExamGen PRO”.
+
+Đã kiểm tra ba trang bằng Edge ở chiều rộng 360 và 1440 px, trong chế độ sáng và tối. Cả 12 trường hợp đều tải Be Vietnam Pro, hiển thị đúng tiêu đề và có chiều rộng tài liệu bằng viewport. Tương phản chữ/nền của nút chính ở Header đo từ màu trình duyệt hiển thị đạt 7,16:1 ở chế độ sáng và 9,13:1 ở chế độ tối. Bộ đề mẫu U0 đi được từ chọn tệp đến xem ma trận ở cả hai chế độ. Kiểm tra bản in vật lý thuộc đợt U5.

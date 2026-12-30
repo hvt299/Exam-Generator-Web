@@ -1,5 +1,6 @@
+import { Brand } from './Brand';
 import Link from 'next/link';
-import { FileStack, CheckCircle2, ShieldCheck, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Sparkles, BookOpen, Layers } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,14 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-blue-600 text-white">
-                <FileStack className="w-5 h-5" />
-              </div>
-              <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
-                ExamGen <span className="text-blue-600 dark:text-blue-400">PRO</span>
-              </span>
-            </div>
+            <Brand />
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
               Giải pháp tự động hóa tạo đề thi trắc nghiệm chuyên nghiệp, bám sát cấu trúc thi tốt nghiệp THPT chuẩn Bộ GD&ĐT 2025. Hỗ trợ hoán vị câu hỏi, cân đối đáp án và xuất bản tài liệu in ấn chuẩn mực.
             </p>
