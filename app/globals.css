@@ -251,3 +251,22 @@ body {
 }
 
 .home-intro h1 { text-wrap: balance; }
+
+@keyframes home-title-arrive {
+  from { opacity: .75; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home-intro h1 {
+    animation: home-title-arrive 480ms ease-out;
+  }
+
+  .home-intro a svg {
+    transition: transform 180ms ease-out;
+  }
+
+  .home-intro a:is(:hover, :focus-visible) svg {
+    transform: translateX(3px);
+  }
+}
