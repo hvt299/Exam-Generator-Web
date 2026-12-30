@@ -15,7 +15,6 @@ import {
   LayoutGrid,
   Zap
 } from 'lucide-react';
-import { HeroBadge } from '@/components/HeroBadge';
 
 export default function HomePage() {
   const features = [
@@ -77,62 +76,20 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
-        {/* Background decorative glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-blue-500/10 via-indigo-500/10 to-teal-500/10 blur-3xl -z-10 pointer-events-none rounded-full" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
-          <HeroBadge />
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-6">
-            Công cụ soạn đề và học liệu cho giáo viên
-          </h1>
-
-          {/* Description */}
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Phân tích đề gốc Word (.docx), hoán vị khoa học câu hỏi &amp; đáp án, tự động căn tab Smart Layout 4-2-1 thẳng hàng và xuất ma trận đối chiếu Excel chỉ trong vài giây.
-          </p>
-
-          {/* Call to Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-14">
-            <Link
-              href="/generator"
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-action hover:bg-action-hover text-action-foreground font-bold text-base shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <FileStack className="w-5 h-5" />
-              <span>Bắt đầu Trộn đề ngay</span>
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </Link>
-
-            <Link
-              href="/docs"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-base transition-all shadow-xs hover:-translate-y-0.5"
-            >
-              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Quy chuẩn &amp; Hướng dẫn</span>
-            </Link>
-          </div>
-
-          {/* Key Metric Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-slate-200 dark:border-slate-800 text-left">
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:-translate-y-0.5 transition-transform duration-200">
-              <span className="block text-2xl font-black text-blue-600 dark:text-blue-400 mb-1">100%</span>
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Giữ nguyên công thức Toán &amp; Hình ảnh</span>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:-translate-y-0.5 transition-transform duration-200">
-              <span className="block text-2xl font-black text-indigo-600 dark:text-indigo-400 mb-1">4-2-1</span>
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Smart Layout tiết kiệm giấy in tối đa</span>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:-translate-y-0.5 transition-transform duration-200">
-              <span className="block text-2xl font-black text-emerald-600 dark:text-emerald-400 mb-1">3 Phần</span>
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Trắc nghiệm, Đúng/Sai, Điền đáp án</span>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:-translate-y-0.5 transition-transform duration-200">
-              <span className="block text-2xl font-black text-amber-600 dark:text-amber-400 mb-1">Tức thì</span>
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Kiểm tra ma trận &amp; Đóng gói ZIP</span>
-            </div>
-          </div>
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 md:py-20">
+        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-brand md:text-5xl">
+          Công cụ soạn đề và học liệu cho giáo viên
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+          Từ một đề gốc Word, tạo nhiều mã đề để in và tải bảng đáp án Excel cho từng mã.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link href="/generator" className="inline-flex items-center gap-3 rounded-md bg-action px-5 py-3 font-bold text-action-foreground hover:bg-action-hover">
+            Trộn đề từ Word <ArrowRight aria-hidden="true" className="size-5" />
+          </Link>
+          <Link href="/docs" className="font-semibold text-brand underline underline-offset-4">
+            Xem cách chuẩn bị tệp Word
+          </Link>
         </div>
       </section>
 

@@ -56,3 +56,5 @@ flowchart TD
 Giữ phần đọc Word, trộn đề, trình bày bản in và chấm bài thành các module có đầu vào, đầu ra rõ ràng. Ngân hàng cung cấp phiên bản câu hỏi dùng chung. Mỗi phân hệ lưu cấu hình riêng của hoạt động, như vị trí câu trong đề hoặc thời gian trả lời trong trò chơi.
 
 [Báo cáo U0, đề mẫu và kết quả đối chiếu](U0-AUDIT.md)
+
+**U2 đã nghiệm thu.** Ở chiều rộng 360, 700 và 1440 px, nút “Trộn đề từ Word” nằm trong màn hình đầu tiên và mở công cụ bằng một lần kích hoạt. Đã kiểm tra đường dẫn Hướng dẫn từ header bằng bàn phím, tải hai tệp Word ở mục Soạn đề và Lỗi thường gặp, rồi đối chiếu nội dung nhị phân với bộ mẫu U0. Bản build production và kiểm tra TypeScript hoàn tất.

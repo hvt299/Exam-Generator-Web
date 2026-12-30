@@ -4,7 +4,7 @@ import { Brand } from './Brand';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { FileStack, BookOpen, Layers, Menu, X, ArrowRight } from 'lucide-react';
+import { FileStack, BookOpen, Layers, Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
@@ -48,23 +48,18 @@ export function Header() {
         </nav>
 
         {/* Actions & Theme Toggle */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           <ThemeToggle />
-          <Link
-            href="/generator"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-bold text-action-foreground bg-action hover:bg-action-hover active:scale-[0.98] transition-all"
-          >
-            <span>Trộn đề ngay</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+
         </div>
 
         {/* Mobile Hamburger & Theme Toggle */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex md:hidden items-center gap-2">
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Mở danh mục điều hướng"
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Đóng danh mục điều hướng' : 'Mở danh mục điều hướng'}
             className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -94,16 +89,7 @@ export function Header() {
               </Link>
             );
           })}
-          <div className="pt-2">
-            <Link
-              href="/generator"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-md text-sm font-bold text-action-foreground bg-action hover:bg-action-hover transition-all"
-            >
-              <span>Vào không gian Trộn đề</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+
         </div>
       )}
     </header>

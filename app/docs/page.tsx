@@ -54,10 +54,10 @@ function DocsContent() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Tài liệu Đặc tả &amp; Hướng dẫn Soạn thảo Đề thi 2025
+              Hướng dẫn soạn đề Word
             </h1>
             <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">
-              Quy chuẩn cấu trúc đề kiểm tra Bộ GD&amp;ĐT 2025, hướng dẫn phân nhóm hoán vị và cách khắc phục 8 lỗi thường gặp.
+              Chuẩn bị tệp .docx, đánh dấu đáp án đúng và kiểm tra cách trình bày trước khi trộn.
             </p>
           </div>
 
@@ -81,7 +81,7 @@ function DocsContent() {
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
-            <span>1. Quy trình Soạn thảo (3 Bước)</span>
+            <span>Soạn đề</span>
           </button>
 
           <button
@@ -93,7 +93,7 @@ function DocsContent() {
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>2. Tính năng Tự Động Hóa</span>
+            <span>Tính năng</span>
           </button>
 
           <button
@@ -105,13 +105,23 @@ function DocsContent() {
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
-            <span>3. Khắc phục 8 Lỗi Thường Gặp</span>
+            <span>Lỗi thường gặp</span>
           </button>
         </div>
 
         {/* TAB 1: QUY TẮC & CẤU TRÚC */}
         {activeTab === 'rules' && (
           <div className="space-y-8 animate-in fade-in duration-200">
+            <section className="border-l-4 border-brand bg-white p-5 dark:bg-slate-900">
+              <h2 className="text-xl font-bold text-brand">Ví dụ đề Word và kết quả xuất</h2>
+              <p className="mt-3">Gõ từng phương án trên một dòng. Trong ví dụ này, chọn “B. 5” và nhấn Ctrl+U để đánh dấu đáp án đúng.</p>
+              <blockquote className="my-4 border-y border-slate-300 py-3 leading-7">
+                <strong>Câu 1. Tổng của 2 và 3 bằng bao nhiêu?</strong><br />
+                A. 4<br /><u>B. 5</u><br />C. 6<br />D. 7
+              </blockquote>
+              <p><a href="/mau/de-mau.docx" download className="font-semibold text-brand underline">Tải đề Word mẫu</a> gồm một câu trắc nghiệm và một câu đúng/sai.</p>
+              <p className="mt-2">Chọn 4 mã đề bắt đầu từ 101. Trong gói ZIP, thầy cô sẽ nhận được bốn tệp Word từ Ma_de_101.docx đến Ma_de_104.docx và bảng Dap_an_excel.xlsx.</p>
+            </section>
             {/* BƯỚC 1: CHUẨN BỊ NỘI DUNG */}
             <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -302,6 +312,11 @@ function DocsContent() {
         {/* TAB 3: 8 LỖI THƯỜNG GẶP & CÁCH KHẮC PHỤC */}
         {activeTab === 'limitations' && (
           <div className="space-y-6 animate-in fade-in duration-200">
+            <section className="border-l-4 border-amber-600 bg-white p-5 dark:bg-slate-900">
+              <h2 className="text-xl font-bold">“Chưa đánh dấu đáp án đúng cho câu hỏi này.”</h2>
+              <p className="mt-3">Trong <a href="/mau/thieu-dap-an.docx" download className="text-brand underline">tệp ví dụ thiếu đáp án</a>, câu “Tổng của 2 và 3 bằng bao nhiêu?” có đủ bốn lựa chọn nhưng chưa đánh dấu B.</p>
+              <p className="mt-2">Mở tệp bằng Word, chọn “B. 5”, nhấn Ctrl+U rồi lưu. Tải lại bản vừa sửa và bấm “Kiểm định &amp; Xem trước Ma trận”.</p>
+            </section>
             <div className="p-6 sm:p-8 rounded-3xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 space-y-6">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-900/80 text-rose-600 dark:text-rose-400">
@@ -309,10 +324,10 @@ function DocsContent() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-rose-900 dark:text-rose-200">
-                    Cẩm nang Khắc phục 8 Lỗi Thường Gặp
+                    Khắc phục lỗi định dạng
                   </h3>
                   <span className="text-xs text-rose-700 dark:text-rose-400 font-medium">
-                    Hướng dẫn chi tiết nguyên nhân và cách sửa 8 lỗi định dạng phổ biến nhất
+                    Đối chiếu dấu hiệu trong tệp gốc và sửa trực tiếp trong Word.
                   </span>
                 </div>
               </div>

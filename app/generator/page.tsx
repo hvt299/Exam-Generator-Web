@@ -502,7 +502,7 @@ export default function GeneratorPage() {
                   <div className="flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-                      Checklist kiểm tra đề thi (Tránh 8 lỗi thường gặp &amp; Chuẩn Bộ GD&amp;ĐT 2025)
+                      Kiểm tra định dạng đề Word trước khi trộn
                     </span>
                   </div>
                   {showChecklist ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
