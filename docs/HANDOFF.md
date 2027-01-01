@@ -26,4 +26,4 @@
 
 **Nguyên tắc tiếp tục** — Giữ luồng trộn Word hiện có. Dùng ngân hàng câu hỏi chung cho đề thi, trò chơi và phiếu học tập. Tách module theo nghiệp vụ, hỗ trợ Word/Excel/PDF, ưu tiên bản in và tiếng Việt. Tiếp tục dùng quy chuẩn nhận diện chung và bo góc có chừng mực. Chia nhỏ từng đợt, kiểm tra đầu ra rồi review trước khi commit và push. [Task Plan và tiêu chí từng đợt](TASK-PLAN.md) · [Quy chuẩn UI hiện hành](UI-GUIDE.md)
 
-**Điểm bắt đầu cho chat mới** — Sau khi chủ dự án hoàn tất PR, kiểm tra nhánh đã tích hợp ở cả hai repo. Khi bắt đầu mở rộng sản phẩm, triển khai **1A · Question Bank** trên nhánh riêng cho giai đoạn đó. Các thay đổi cục bộ có sẵn ở package-lock.json của hai repo và AGENTS.md của Web nằm ngoài đợt giao diện.
+**Điểm bắt đầu cho chat mới** — Sau khi chủ dự án hoàn tất PR, kiểm tra nhánh đã tích hợp ở cả hai repo. Khi bắt đầu mở rộng sản phẩm, triển khai **1A · Question Bank** trên nhánh riêng cho giai đoạn đó.
