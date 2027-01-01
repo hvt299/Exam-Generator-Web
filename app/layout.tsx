@@ -13,8 +13,8 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'ExamGen PRO - Hệ thống Trộn Đề Thi Trắc Nghiệm Thông Minh',
-  description: 'Hệ thống xáo trộn đề thi trắc nghiệm theo chuẩn cấu trúc Bộ GD&ĐT 2025, định dạng tự động Smart Layout 4-2-1, xuất ma trận đáp án Excel và file in ấn .docx chất lượng cao.',
+  title: { default: 'Trang chủ · ExamGen PRO', template: '%s · ExamGen PRO' },
+  description: 'Công cụ soạn đề và học liệu cho giáo viên. Trộn đề từ Word và xuất ma trận đáp án Excel.',
 };
 
 export default function RootLayout({
@@ -43,7 +43,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      <body className="font-sans antialiased min-h-screen flex flex-col transition-colors">
         <ThemeProvider>
           <Header />
           <div className="flex-1 flex flex-col">
